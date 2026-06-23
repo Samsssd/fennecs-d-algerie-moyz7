@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
+
+  /* Sable — du clair écrasé aux ombres profondes des dunes */
+  --color-sand-50: #fdf8f0;
+  --color-sand-100: #f7ecd8;
+  --color-sand-200: #efd9b2;
+  --color-sand-300: #e6c693;
+  --color-sand-400: #d8ab6e;
+  --color-sand-500: #c8924f;
+  --color-sand-600: #ad7538;
+  --color-sand-700: #8a5a2b;
+  --color-sand-800: #6b4523;
+  --color-sand-900: #4d3019;
+
+  /* Terracotta — la latte cuite du désert au crépuscule */
+  --color-terracotta-300: #e29874;
+  --color-terracotta-400: #d47a52;
+  --color-terracotta-500: #c0623c;
+  --color-terracotta-600: #a04d2e;
+  --color-terracotta-700: #7f3a23;
+
+  /* Nuit — le ciel saharien sans lune */
+  --color-night-950: #06090f;
+  --color-night-900: #0e131b;
+  --color-night-800: #1a2230;
+  --color-night-700: #2b3548;
+  --color-night-600: #3d4a62;
+  --color-night-500: #56617c;
+
+  /* Accents */
+  --color-cream: #fdf6ec;
+  --color-gold: #e7b04b;
+  --color-gold-deep: #c08a17;
+  --color-sky: #6b8aa8;
+
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-drift: drift 40s linear infinite;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+  --animate-rise: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-60px); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+:root {
+  --background: #fdf6ec;
+  --foreground: #221a12;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-terracotta-500);
+  color: var(--color-cream);
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-sand-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sand-400);
+  border-radius: 99px;
+  border: 2px solid var(--color-sand-100);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sand-500);
+}
+
+/* Grain de sable — texture subtile pour la profondeur */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Masque de fondu pour les bords des bandes défilantes */
+.fade-x-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
